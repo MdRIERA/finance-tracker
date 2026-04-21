@@ -1,8 +1,11 @@
 [variables]
-NIXPACKS_NODE_VERSION = "22.12"
+NIXPACKS_NODE_VERSION = "22"
+
+[phases.install]
+cmds = ["npm ci"]
 
 [phases.build]
-cmds = ["npm install && npx prisma generate && npm run build"]
+cmds = ["npx prisma generate", "npm run build"]
 
 [start]
 cmd = "node dist/index.js"
